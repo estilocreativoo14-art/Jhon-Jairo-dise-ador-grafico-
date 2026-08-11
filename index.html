@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jhon Jairo Montero Duran | Diseño Gráfico & Fabricación de Letreros Corporativos</title>
+    <meta name="description" content="Diseño gráfico de alto impacto y fabricación e instalación de letreros corporativos en Santa Cruz, Bolivia. Impulse la presencia visual de su negocio.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            cardHover: '#334155',
+                            accent: '#f59e0b', // Amber / Gold
+                            accentHover: '#d97706',
+                            cyan: '#38bdf8',
+                            whatsapp: '#22c55e',
+                            whatsappHover: '#16a34a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS for animations and micro-interactions -->
+    <style>
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(34, 197, 94, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .online-dot {
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes float-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-badge {
+            animation: float-bounce 3.5s infinite ease-in-out;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-black min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER Y NAVEGACIÓN SEMÁNTICA -->
+    <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo / Marca Personal -->
+                <a href="#inicio" class="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-2 group">
+                    <span class="p-2 bg-amber-500 text-slate-950 rounded-xl group-hover:bg-amber-400 transition-colors">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </span>
+                    <span>Jhon Jairo <span class="text-amber-500">Montero</span></span>
+                </a>
+
+                <!-- Navegación Escritorio -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-slate-300 hover:text-amber-400 font-medium transition-colors">Inicio</a>
+                    <a href="#beneficios" class="text-slate-300 hover:text-amber-400 font-medium transition-colors">¿Por qué elegirme?</a>
+                    <a href="#servicios" class="text-slate-300 hover:text-amber-400 font-medium transition-colors">Servicios</a>
+                    <a href="#testimonios" class="text-slate-300 hover:text-amber-400 font-medium transition-colors">Clientes</a>
+                    <a href="#contacto" class="text-slate-300 hover:text-amber-400 font-medium transition-colors">Ubicación</a>
+                </nav>
+
+                <!-- CTA Principal Nav -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Quiero%20solicitar%20una%20cotización%20para%20un%20proyecto." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-full transition-all transform hover:-translate-y-0.5 shadow-lg shadow-amber-500/20">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Cotizar Proyecto</span>
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobileMenuBtn" aria-label="Abrir menú de navegación" class="md:hidden text-slate-300 hover:text-white text-2xl p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars" id="menuIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" class="mobile-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Inicio</a>
+            <a href="#beneficios" class="mobile-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">¿Por qué elegirme?</a>
+            <a href="#servicios" class="mobile-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Servicios</a>
+            <a href="#testimonios" class="mobile-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Clientes</a>
+            <a href="#contacto" class="mobile-link block px-3 py-2 rounded-lg text-slate-200 hover:bg-slate-800 font-medium">Ubicación</a>
+            <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Deseo%20cotizar%20un%20proyecto." 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="block text-center bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition-all shadow-md">
+                <i class="fa-brands fa-whatsapp text-lg mr-2"></i>Cotizar por WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- FASE AIDA: ATENCIÓN (HERO SECTION) -->
+        <section id="inicio" class="relative py-16 sm:py-24 lg:py-32 overflow-hidden bg-radial-gradient">
+            <div class="absolute top-1/4 right-10 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+            <div class="absolute bottom-10 left-10 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <!-- Textos y Acción -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-slate-800/80 border border-amber-500/30 px-4 py-2 rounded-full text-amber-400 text-xs sm:text-sm font-semibold">
+                            <span class="w-2.5 h-2.5 bg-green-500 rounded-full online-dot"></span>
+                            <span>Atención Directa en Santa Cruz, Bolivia</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+                            Diseño Gráfico & Fabricación de <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-600">Letreros Corporativos</span>
+                        </h1>
+
+                        <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
+                            Aumenta las ventas y la visibilidad de tu empresa con soluciones publicitarias de alto impacto. Desde la identidad visual gráfica hasta la fabricación e instalación final de letreros de gran durabilidad.
+                        </p>
+
+                        <!-- Botones CTA -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Quiero%20solicitar%20una%20cotización%20para%20un%20letrero/diseño." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold text-base px-8 py-4 rounded-full transition-all transform hover:-translate-y-1 shadow-lg shadow-green-500/30">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Solicitar Cotización Inmediata</span>
+                            </a>
+                            <a href="#servicios" 
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-base px-8 py-4 rounded-full border border-slate-700 transition-all">
+                                <span>Ver Catálogo de Soluciones</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                        </div>
+
+                        <!-- Indicadores de confianza rápidos -->
+                        <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0 text-left">
+                            <div>
+                                <div class="text-xl sm:text-2xl font-black text-amber-400">100%</div>
+                                <div class="text-xs text-slate-400">Garantía de Calidad</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-black text-amber-400">Km 9</div>
+                                <div class="text-xs text-slate-400">Doble Vía La Guardia</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-black text-amber-400">360°</div>
+                                <div class="text-xs text-slate-400">Diseño + Montaje</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Visual / Resumen de Propuesta -->
+                    <div class="lg:col-span-5">
+                        <div class="glass-card rounded-3xl p-6 sm:p-8 relative shadow-2xl">
+                            <div class="absolute -top-4 -right-4 bg-amber-500 text-slate-950 text-xs font-black px-4 py-2 rounded-full uppercase tracking-wider shadow-md">
+                                Marca Profesional
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-400 text-3xl">
+                                    <i class="fa-solid fa-shop"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Publicidad Visual Integral</h3>
+                                    <p class="text-slate-400 text-sm mt-1">Transformamos fachadas comerciales y la imagen gráfica corporativa para captar clientes en punto de venta.</p>
+                                </div>
+
+                                <ul class="space-y-3 border-t border-b border-slate-700/60 py-4 text-sm text-slate-300">
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-check text-green-400"></i>
+                                        <span>Letreros Luminosos & Cajas de Luz</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-check text-green-400"></i>
+                                        <span>Letras 3D en Acrílico, Metal y PVC</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-check text-green-400"></i>
+                                        <span>Diseño de Identidad, Brand & Flyers</span>
+                                    </li>
+                                    <li class="flex items-center gap-3">
+                                        <i class="fa-solid fa-check text-green-400"></i>
+                                        <span>Señalética Comercial e Industrial</span>
+                                    </li>
+                                </ul>
+
+                                <div class="flex items-center gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                                    <div class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-amber-400">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div class="text-xs">
+                                        <div class="text-slate-400">Taller y Operaciones:</div>
+                                        <div class="text-white font-semibold">Km 9 Doble Vía La Guardia, Sta. Cruz</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE AIDA: INTERÉS (SECCIÓN BENEFICIOS) -->
+        <section id="beneficios" class="py-20 bg-slate-950/60 border-y border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                        ¿Por qué trabajar con <span class="text-amber-500">Jhon Jairo Montero</span>?
+                    </h2>
+                    <p class="text-slate-400 text-base sm:text-lg mt-4">
+                        Fusionamos la creatividad estratégica del diseño gráfico con la manufactura técnica resistente para garantizar una presencia comercial inolvidable.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Beneficio 1 -->
+                    <div class="bg-slate-800/50 border border-slate-700/60 p-8 rounded-2xl hover:border-amber-500/50 transition-all duration-300 group hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Diseño Gráfico Estratégico</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Piezas publicitarias enfocadas en la psicología del consumidor. Creamos piezas limpias, impactantes y alineadas con la identidad de tu empresa.
+                        </p>
+                    </div>
+
+                    <!-- Beneficio 2 -->
+                    <div class="bg-slate-800/50 border border-slate-700/60 p-8 rounded-2xl hover:border-amber-500/50 transition-all duration-300 group hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Fabricación Resistente</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Seleccionamos materiales de alta gama resistentes al sol, lluvia e intemperie. Estructuras sólidas con iluminación eficiente de alto brillo.
+                        </p>
+                    </div>
+
+                    <!-- Beneficio 3 -->
+                    <div class="bg-slate-800/50 border border-slate-700/60 p-8 rounded-2xl hover:border-amber-500/50 transition-all duration-300 group hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-500 group-hover:text-slate-950 transition-colors">
+                            <i class="fa-solid fa-handshake-angle"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Atención Directa y Puntual</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Sin intermediarios. Trato personalizado desde el primer bosquejo técnico hasta la instalación final en tu local o punto de venta.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE AIDA: DESEO (CATÁLOGO DE SERVICIOS) -->
+        <section id="servicios" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-amber-400 font-bold text-xs uppercase tracking-wider bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                        Soluciones Personalizadas
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-4">
+                        Servicios de <span class="text-amber-500">Publicidad & Marketing</span>
+                    </h2>
+                    <p class="text-slate-400 text-base sm:text-lg mt-3">
+                        Elige la solución que tu negocio necesita hoy para destacar frente a la competencia.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Servicio 1: Diseño Gráfico -->
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-500/60 transition-all shadow-xl">
+                        <div class="p-8">
+                            <div class="text-xs font-bold text-sky-400 uppercase tracking-widest mb-2">Identidad & Digital</div>
+                            <h3 class="text-2xl font-extrabold text-white mb-4">Diseño Gráfico Corporativo</h3>
+                            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                                Creación de marcas, logotipos, afiches, banners digitales, volantes y material publicitario impreso de alta resolución para captar clientes.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-400 mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Manuales de Marca & Logos</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Banners & Artes Publicitarios</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Archivos listos para Impresión</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 bg-slate-900/80 border-t border-slate-700/80 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-slate-400">Presupuesto:</div>
+                                <div class="text-amber-400 font-bold text-sm">A medida del proyecto</div>
+                            </div>
+                            <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Deseo%20cotizar%20un%20servicio%20de%20Diseño%20Gráfico." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i> Cotizar
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 2: Letreros Corporativos -->
+                    <div class="bg-slate-800/80 border-2 border-amber-500/80 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-400 transition-all shadow-2xl relative">
+                        <div class="absolute top-0 right-0 bg-amber-500 text-slate-950 text-[10px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">
+                            Más Solicitado
+                        </div>
+                        <div class="p-8">
+                            <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-2">Exterior & Fachadas</div>
+                            <h3 class="text-2xl font-extrabold text-white mb-4">Fabricación de Letreros</h3>
+                            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                                Diseño, fabricación e instalación de letreros corporativos luminosos, letras en relieve 3D, acrílicos y estructuras publicitarias de fachada.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-400 mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Cajas de Luz LED de alto ahorro</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Letras 3D (Acrílico / Metal)</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Montaje seguro e instalación</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 bg-slate-900/80 border-t border-slate-700/80 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-slate-400">Presupuesto:</div>
+                                <div class="text-amber-400 font-bold text-sm">Según dimensiones</div>
+                            </div>
+                            <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Me%20interesa%20cotizar%20un%20Letrero%20Corporativo%20para%20mi%20negocio." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i> Cotizar
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Servicio 3: Marketing Visual & Señalética -->
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between hover:border-amber-500/60 transition-all shadow-xl">
+                        <div class="p-8">
+                            <div class="text-xs font-bold text-sky-400 uppercase tracking-widest mb-2">Estrategia Comercial</div>
+                            <h3 class="text-2xl font-extrabold text-white mb-4">Señalética & Marketing Visual</h3>
+                            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                                Señalética corporativa, rotulación comercial y branding de locales para optimizar el recorrido del cliente y proyectar máxima seriedad.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-400 mb-6">
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Señalética Reglamentaria</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Rotulación de Cristales & Vinilo</li>
+                                <li class="flex items-center gap-2"><i class="fa-solid fa-check text-amber-400"></i> Asesoría de Imagen en Punto de Venta</li>
+                            </ul>
+                        </div>
+                        <div class="p-6 bg-slate-900/80 border-t border-slate-700/80 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-slate-400">Presupuesto:</div>
+                                <div class="text-amber-400 font-bold text-sm">Personalizado</div>
+                            </div>
+                            <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Deseo%20información%20sobre%20Señalética%20y%20Marketing%20Visual." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-4 py-2.5 rounded-full transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i> Cotizar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRUEBA SOCIAL / TESTIMONIOS -->
+        <section id="testimonios" class="py-20 bg-slate-950/60 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">
+                        Lo que dicen nuestros <span class="text-amber-500">Clientes</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2">
+                        Trabajos entregados con puntualidad y alta precisión técnica en Santa Cruz.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Reseña 1 -->
+                    <div class="bg-slate-800/40 border border-slate-700/60 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-amber-400 text-sm mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-xs sm:text-sm italic leading-relaxed mb-6">
+                                "El letrero luminoso en acrílico para nuestra fachada quedó impresionante. Los colores son vivos y la instalación en el local fue súper rápida."
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-700/60 pt-4">
+                            <div class="font-bold text-white text-sm">Carlos Gutiérrez</div>
+                            <div class="text-xs text-amber-400">Comercial Santa Cruz</div>
+                        </div>
+                    </div>
+
+                    <!-- Reseña 2 -->
+                    <div class="bg-slate-800/40 border border-slate-700/60 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-amber-400 text-sm mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-xs sm:text-sm italic leading-relaxed mb-6">
+                                "Jhon Jairo rediseñó por completo el logotipo y la folletería de mi empresa. El cambio de imagen atrajo más clientes de inmediato."
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-700/60 pt-4">
+                            <div class="font-bold text-white text-sm">María Elena Roca</div>
+                            <div class="text-xs text-amber-400">Emprendedora</div>
+                        </div>
+                    </div>
+
+                    <!-- Reseña 3 -->
+                    <div class="bg-slate-800/40 border border-slate-700/60 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-amber-400 text-sm mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-xs sm:text-sm italic leading-relaxed mb-6">
+                                "Puntualidad total. Fuimos a coordinar al taller en la Doble Vía y en pocos días teníamos colocadas las letras 3D."
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-700/60 pt-4">
+                            <div class="font-bold text-white text-sm">Roberto Méndez</div>
+                            <div class="text-xs text-amber-400">Gerente de Tienda</div>
+                        </div>
+                    </div>
+
+                    <!-- Reseña 4 -->
+                    <div class="bg-slate-800/40 border border-slate-700/60 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <div class="text-amber-400 text-sm mb-3">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-300 text-xs sm:text-sm italic leading-relaxed mb-6">
+                                "Excelente atención y asesoría en los materiales para intemperie. La mejor relación precio-calidad en letreros corporativos."
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-700/60 pt-4">
+                            <div class="font-bold text-white text-sm">Patricia Justiniano</div>
+                            <div class="text-xs text-amber-400">Administradora</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FASE AIDA: ACCIÓN / UBICACIÓN & CONTACTO -->
+        <section id="contacto" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/80 rounded-3xl p-8 sm:p-12 shadow-2xl">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        
+                        <!-- Datos de Contacto -->
+                        <div class="space-y-8">
+                            <div>
+                                <span class="text-amber-400 font-bold text-xs uppercase tracking-wider">Contacto Directo</span>
+                                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">¿Listo para impulsar tu marca hoy?</h2>
+                                <p class="text-slate-300 text-sm sm:text-base mt-3">
+                                    Ponte en contacto directo para coordinar una visita técnica o enviar las medidas de tu proyecto.
+                                </p>
+                            </div>
+
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-400 text-xl flex-shrink-0 border border-amber-500/20">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold text-base">Ubicación y Taller</h4>
+                                        <p class="text-slate-400 text-sm">Km 9 Doble Vía La Guardia, Santa Cruz, Bolivia</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-green-500/10 rounded-2xl flex items-center justify-center text-green-400 text-xl flex-shrink-0 border border-green-500/20">
+                                        <i class="fa-brands fa-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold text-base">WhatsApp de Atención Directa</h4>
+                                        <p class="text-slate-400 text-sm">+591 79015003</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-12 h-12 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-400 text-xl flex-shrink-0 border border-sky-500/20">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-bold text-base">Especialidad</h4>
+                                        <p class="text-slate-400 text-sm">Diseño Gráfico, Publicidad Corporativa y Letreros Exterior</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Caja CTA de Conversión Final -->
+                        <div class="bg-slate-900/90 border border-slate-700/80 p-8 rounded-2xl text-center space-y-6 shadow-inner">
+                            <div class="w-20 h-20 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center text-4xl mx-auto border border-green-500/30">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-white">Inicia la conversación</h3>
+                            <p class="text-slate-300 text-sm">
+                                Presiona el botón para abrir un chat de WhatsApp directamente con Jhon Jairo Montero. Recibirás respuesta rápida y cotización sin compromiso.
+                            </p>
+
+                            <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Me%20contacto%20desde%20tu%20sitio%20web%20para%20solicitar%20asesoría%20y%20cotización." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-full transition-all shadow-lg shadow-green-500/30 text-base">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Abrir Chat de WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-8 text-center text-slate-500 text-xs">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>© 2026 Jhon Jairo Montero Duran. Todos los derechos reservados.</p>
+            <p class="text-slate-600">Diseño Gráfico & Fabricación de Letreros Corporativos | Km 9 Doble Vía La Guardia, Santa Cruz, Bolivia</p>
+        </div>
+    </footer>
+
+    <!-- WIDGET FLOTANTE DE WHATSAPP (CRO CRÍTICO) -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 pointer-events-auto">
+        <!-- Badge indicativo de estado online -->
+        <div class="float-badge bg-slate-900/95 border border-green-500/40 text-slate-200 text-xs font-semibold px-3 py-1.5 rounded-full shadow-2xl flex items-center gap-2 backdrop-blur-md">
+            <span class="w-2.5 h-2.5 bg-green-500 rounded-full online-dot"></span>
+            <span>• Online | Respondo rápido</span>
+        </div>
+
+        <!-- Botón flotante interactivo -->
+        <a href="https://wa.me/59179015003?text=¡Hola%20Jhon%20Jairo!%20Vi%20tu%20sitio%20web%20y%20quiero%20solicitar%20información." 
+           target="_blank" 
+           rel="noopener noreferrer"
+           aria-label="Contactar por WhatsApp"
+           class="w-16 h-16 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center text-3xl shadow-2xl shadow-green-500/50 transition-all transform hover:scale-110 active:scale-95">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- JAVASCRIPT VANILLA MÓVIL Y SCROLL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            // Toggle menú móvil
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isOpen = !mobileMenu.classList.contains('hidden');
+                    if (isOpen) {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    } else {
+                        mobileMenu.classList.remove('hidden');
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-xmark');
+                    }
+                });
+
+                // Cerrar menú al hacer clic en un enlace
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
